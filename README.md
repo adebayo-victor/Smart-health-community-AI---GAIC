@@ -23,3 +23,33 @@ SmartHealth Communities (Prototype v2: https://smart-health-prototype-2.vercel.a
 
 ### 4. Documentation Index
 This folder contains eleven standalone, formatted Word documents covering the complete technical, clinical, governance, and deployment specifications of the SmartHealth Communities system.
+
+
+### 5. Technology Stack & Tools Used
+
+**Orchestrator & User Management (Prototype v2)**
+* **Backend:** Python 3, Flask, SQLAlchemy (ORM)
+* **Database:** SQLite (local/offline-first), PostgreSQL (production)
+* **Frontend:** HTML5, CSS3, Vanilla JavaScript, Progressive Web App (PWA) with Service Workers for offline caching and background sync
+* **Cloud APIs (High-Connectivity Path):** LiteLLM Gateway (Qwen3, DeepSeek V3), OpenAI Whisper (via Groq)
+
+**AI Inference Engine (Edge/Server AI Pipeline)**
+* **Core Framework:** Python 3.10, PyTorch, SentenceTransformers, Hugging Face Transformers
+* **Architecture:** Staged Event-Driven Architecture (SEDA) with asynchronous in-memory queues (`asyncio`) for high-throughput batch processing
+* **Deployment:** Docker (DevContainer), CUDA-enabled GPU acceleration (with CPU fallback)
+
+**Core AI/ML Models (100% Open Source)**
+
+| Pipeline Stage | Prototype v2 (Cloud/High-Connectivity) | AI Server (Edge/Offline-First) |
+| :--- | :--- | :--- |
+| **Speech-to-Text (STT)** | OpenAI Whisper (`whisper-large-v3`) - *Apache 2.0* | Meta MMS-LID-126 + Wav2Vec2 (MMS-1B) - *MIT* |
+| **Machine Translation** | Qwen3 235B - *Apache 2.0* | Meta NLLB-200-distilled-600M - *MIT/CC-BY-NC* |
+| **Clinical Reasoning (LLM)** | DeepSeek V3.2 - *MIT* | Meta Llama 3 8B / Phi-3 Mini - *Llama 3 / MIT* |
+| **Knowledge Retrieval (RAG)** | Local BM25 search over `nigeria_clinical_guidelines_2022.json` | BAAI/bge-m3 Embeddings - *MIT* |
+| **Safety & Triage Gate** | Deterministic keyword matching + LLM guardrails | DistilBERT (Zero-Shot Classification) - *Apache 2.0* |
+| **Text-to-Speech (TTS)** | gTTS (Google Text-to-Speech) | Meta MMS-TTS VITS - *CC-BY-NC/MIT* |
+
+**Open Source & Model-Agnostic Design:**
+* **Full Open Source Stack:** All core AI models are open source, ensuring no vendor lock-in and full transparency for clinical auditing.
+* **LiteLLM Gateway Integration:** The system uses LiteLLM as a unified interface, allowing seamless swapping between cloud-hosted open-source models (DeepSeek, Qwen) and local edge models (Llama 3, Phi-3) without code changes.
+* **Community-Driven:** Built entirely on community-maintained Hugging Face models, enabling continuous improvement and localization by the African AI research community.
